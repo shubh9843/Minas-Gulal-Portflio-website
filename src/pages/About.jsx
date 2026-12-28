@@ -8,7 +8,14 @@ import SplatText from '../components/SplatText.jsx'
 
 export default function About() {
   return (
-    <PageGate id="about" title="About" hindi images={[heap('green'), heap('pink')]} skeleton={<StorySkeleton />}>
+    <PageGate
+      id="about"
+      title="About"
+      description="Learn about National Dyestuff and Chemical (VSR Group), makers of Minas eco-friendly herbal and Holi gulal since 1989."
+      hindi
+      images={[heap('green'), heap('pink')]}
+      skeleton={<StorySkeleton />}
+    >
       <Flood shade="yellow" className="about-top">
         <div className="wrap page-top about">
           <h1 className="display display-xl">

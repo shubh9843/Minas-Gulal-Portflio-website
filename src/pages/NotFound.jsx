@@ -5,6 +5,10 @@ import Handprint from '../components/Handprint.jsx'
 export default function NotFound() {
   useEffect(() => {
     document.title = 'Page not found | Minas Gulal'
+    const meta = document.querySelector('meta[name="description"]')
+    if (meta) {
+      meta.setAttribute('content', 'The requested page could not be found. Explore Minas Gulal products and contact details.')
+    }
   }, [])
   return (
     <section className="wrap page-top not-found">

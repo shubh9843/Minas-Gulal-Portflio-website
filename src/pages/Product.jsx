@@ -121,6 +121,7 @@ export default function Product() {
       key={slug}
       id={`product-${slug}`}
       title={product.name}
+      description={`${product.name} (${product.size}) by Minas Gulal. Safe, skin-friendly scented Holi colour from National Dyestuff and Chemical.`}
       images={product.options.map((o) => o.image).filter(Boolean)}
       skeleton={<ProductSkeleton />}
     >

@@ -93,7 +93,13 @@ function ContactForm() {
 
 export default function Contact() {
   return (
-    <PageGate id="contact" title="Contact" images={[heap('pink')]} skeleton={<ContactSkeleton />}>
+    <PageGate
+      id="contact"
+      title="Contact"
+      description="Contact Minas Gulal (National Dyestuff and Chemical) in Delhi for bulk orders, pouches, herbal gift packs, and wholesale enquiries."
+      images={[heap('pink')]}
+      skeleton={<ContactSkeleton />}
+    >
       <Flood shade="blue" className="contact">
         <div className="wrap page-top contact-grid">
           <div>

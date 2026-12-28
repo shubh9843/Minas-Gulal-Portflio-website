@@ -26,6 +26,7 @@ export default function Category() {
       key={slug}
       id={`category-${slug}`}
       title={category.name}
+      description={category.blurb}
       images={category.cover.map(pack)}
       skeleton={<CategorySkeleton />}
     >

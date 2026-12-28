@@ -66,6 +66,7 @@ export default function Products() {
     <PageGate
       id="products"
       title="Products"
+      description="Browse Minas Gulal scented 80 g pouches, 5 kg and 10 kg bulk bags, herbal gulal, and festive gift packs across 7 vibrant shades."
       images={[...shadeKeys.map(heap), ...categories[0].cover.map(pack)]}
       skeleton={<ProductsSkeleton />}
     >

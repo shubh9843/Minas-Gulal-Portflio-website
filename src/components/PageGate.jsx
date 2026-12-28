@@ -12,14 +12,20 @@ const load = (src) =>
     img.src = src
   })
 
+const DEFAULT_TITLE = 'Minas Gulal | Scented & Herbal Holi Gulal Since 1989'
+const DEFAULT_DESCRIPTION =
+  'Minas scented and herbal Holi gulal, made by National Dyestuff and Chemical since 1989. Pouches, bulk bags and gift packs.'
+
 // Shows the skeleton until the page's main photos have loaded. Pages already
 // visited open straight away. Give it a key when `id` can change.
-export default function PageGate({ id, title, images = [], hindi = false, skeleton, children }) {
+export default function PageGate({ id, title, description, images = [], hindi = false, skeleton, children }) {
   const [ready, setReady] = useState(() => seen.has(id))
 
   useEffect(() => {
-    document.title = title ? `${title} | Minas Gulal` : 'Minas Gulal'
-  }, [title])
+    document.title = title ? `${title} | Minas Gulal` : DEFAULT_TITLE
+    const meta = document.querySelector('meta[name="description"]')
+    if (meta) meta.setAttribute('content', description || DEFAULT_DESCRIPTION)
+  }, [title, description])
 
   useEffect(() => {
     if (ready) return
