@@ -1,0 +1,341 @@
+/* Everything that moves. Loaded last. */
+main,
+.footer {
+  overflow-x: clip;
+}
+
+/* ---------- splat headings ---------- */
+.splat-stack {
+  display: grid;
+}
+.splat-layer {
+  grid-area: 1 / 1;
+}
+.splat-line {
+  display: block;
+}
+.splat-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.splat-letter {
+  display: inline-block;
+  opacity: 0;
+  transition: color 1.1s;
+}
+.splat[data-in='true'] .splat-letter {
+  animation: splat 0.62s cubic-bezier(0.2, 1.5, 0.38, 1) var(--d) both;
+}
+@keyframes splat {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.2);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dance {
+  from {
+    rotate: -2.4deg;
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3.5%;
+  }
+  to {
+    rotate: 2.4deg;
+    translate: 0 0;
+  }
+}
+
+/* ---------- range strips and covers ---------- */
+.vat-packs img,
+.category-cover img {
+  animation: dance 1.5s ease-in-out infinite alternate;
+}
+.vat-packs img:nth-child(2),
+.category-cover img:nth-of-type(2) {
+  animation-delay: -0.6s;
+}
+.vat-packs img:nth-child(3),
+.category-cover img:nth-of-type(3) {
+  animation-delay: -1.1s;
+}
+.category-cover img {
+  animation: cover-in 0.8s cubic-bezier(0.25, 1.4, 0.4, 1) backwards, dance 1.7s ease-in-out 0.9s infinite alternate;
+}
+.category-cover img:nth-of-type(2) {
+  animation-delay: 0.14s, 0.6s;
+}
+.category-cover img:nth-of-type(3) {
+  animation-delay: 0.28s, 1.2s;
+}
+@keyframes cover-in {
+  from {
+    translate: 0 110%;
+  }
+}
+
+/* ---------- packs landing in their heaps ---------- */
+.pack-heap {
+  transform-origin: 50% 100%;
+  scale: 1 0;
+}
+.pack[data-in='true'] .pack-heap {
+  scale: 1;
+  animation: heap-up 0.6s cubic-bezier(0.25, 1.6, 0.4, 1) backwards, heap-hit 0.4s 0.4s;
+}
+.pack-photo[data-ready='true'] {
+  opacity: 1;
+  animation: pack-drop 0.85s cubic-bezier(0.4, 0, 0.4, 1) backwards, sway 2.2s ease-in-out 0.9s infinite alternate;
+}
+.pack-photo[data-ready='true'][data-landed='true'] {
+  animation: pack-pop 0.5s cubic-bezier(0.25, 1.5, 0.4, 1) backwards, sway 2.2s ease-in-out 0.5s infinite alternate;
+}
+.tile:nth-child(2n) .pack-photo {
+  animation-duration: 0.95s, 2.7s;
+}
+.tile:nth-child(3n) .pack-photo {
+  animation-duration: 0.9s, 1.9s;
+}
+@keyframes heap-up {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes heap-hit {
+  35% {
+    scale: 1.08 0.8;
+  }
+}
+@keyframes pack-drop {
+  from {
+    opacity: 0;
+    translate: 0 -75%;
+    rotate: -16deg;
+  }
+  30% {
+    opacity: 1;
+  }
+  52% {
+    translate: 0 2%;
+    rotate: 3deg;
+    scale: 1.07 0.92;
+  }
+  72% {
+    translate: 0 -7%;
+    rotate: -2deg;
+    scale: 0.98 1.03;
+  }
+  88% {
+    translate: 0 0;
+    scale: 1.02 0.98;
+  }
+}
+@keyframes pack-pop {
+  from {
+    rotate: 14deg;
+    scale: 0.72;
+  }
+}
+@keyframes sway {
+  from {
+    rotate: -1.3deg;
+  }
+  to {
+    rotate: 1.3deg;
+  }
+}
+
+/* ---------- heaps of colour ---------- */
+.heaps .heap img {
+  scale: 1 0;
+}
+.heaps[data-in='true'] .heap img {
+  scale: 1;
+  animation: heap-up 0.7s cubic-bezier(0.25, 1.7, 0.4, 1) calc(var(--n) * 75ms) backwards,
+    breathe 1.9s ease-in-out calc(var(--n) * -0.4s + 1s) infinite alternate;
+}
+.heaps .heap span {
+  opacity: 0;
+}
+.heaps[data-in='true'] .heap span {
+  opacity: 1;
+  transition: opacity 0.3s calc(var(--n) * 75ms + 0.3s);
+}
+@keyframes breathe {
+  to {
+    scale: 0.985 1.05;
+  }
+}
+
+/* ---------- the hand ---------- */
+.hand-print {
+  opacity: 0;
+}
+.hand[data-in='true'] .hand-print {
+  opacity: 1;
+  animation: slap 0.42s cubic-bezier(0.5, 0, 0.7, 1) backwards, shudder 0.35s 0.24s;
+}
+.hand li > span {
+  display: block;
+  opacity: 0;
+}
+.hand li::after {
+  scale: 0 1;
+}
+.hand[data-in='true'] li > span {
+  opacity: 1;
+  animation: pop-in 0.55s cubic-bezier(0.25, 1.7, 0.4, 1) calc(var(--n) * 130ms + 0.42s) backwards;
+}
+.hand[data-in='true'] li::after {
+  scale: 1;
+  transition: scale 0.4s cubic-bezier(0.25, 1.5, 0.4, 1) calc(var(--n) * 130ms + 0.62s);
+}
+@keyframes slap {
+  from {
+    opacity: 0;
+    scale: 2.6;
+    rotate: 22deg;
+  }
+  58% {
+    opacity: 1;
+    scale: 0.94;
+    rotate: 0deg;
+  }
+}
+@keyframes shudder {
+  25% {
+    translate: -7px 3px;
+  }
+  50% {
+    translate: 6px -3px;
+  }
+  75% {
+    translate: -3px 1px;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    translate: 0 40%;
+  }
+}
+
+/* ---------- living powder edges ---------- */
+.flood-edge::before {
+  --edge: clamp(60px, 9vw, 130px);
+  right: calc(var(--edge) * -9.4118);
+  animation: drift 46s linear infinite;
+}
+.flood-edge:nth-of-type(even)::before {
+  animation-direction: reverse;
+  animation-duration: 58s;
+}
+@keyframes drift {
+  to {
+    transform: translateX(calc(var(--edge) * -9.4118));
+  }
+}
+
+/* ---------- rangoli ---------- */
+.rangoli {
+  position: absolute;
+  color: #fff;
+  opacity: 0.34;
+  pointer-events: none;
+}
+.rangoli-turn {
+  animation: turn 70s linear infinite;
+}
+.rangoli-back {
+  animation: turn 90s linear infinite reverse;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.product-stage {
+  position: relative;
+}
+.product-stage .rangoli {
+  inset: -16%;
+  width: 132%;
+}
+.product-stage .pack {
+  z-index: 1;
+}
+.category-cover .rangoli {
+  top: 50%;
+  left: 50%;
+  width: max(120%, 460px);
+  translate: -50% -50%;
+}
+
+/* ---------- powder wave between pages ---------- */
+.wave {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wave i {
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: 100%;
+  height: 62vh;
+  background: var(--c);
+  animation: roll 1.05s cubic-bezier(0.45, 0.05, 0.4, 1) calc(var(--n) * 110ms) both;
+}
+.wave i::before,
+.wave i::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 2px);
+  left: 0;
+  height: 130px;
+  background: var(--c);
+  -webkit-mask: url('/powder/edge.webp') calc(var(--n) * 420px) 100% / auto 100% repeat-x;
+  mask: url('/powder/edge.webp') calc(var(--n) * 420px) 100% / auto 100% repeat-x;
+}
+.wave i::after {
+  top: calc(100% - 2px);
+  bottom: auto;
+  transform: scaleY(-1);
+}
+@keyframes roll {
+  from {
+    transform: translateY(140px);
+  }
+  to {
+    transform: translateY(calc(-162vh - 140px));
+  }
+}
+
+/* ---------- people who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .splat-letter,
+  .heaps .heap span,
+  .hand-print,
+  .hand li > span {
+    opacity: 1;
+  }
+  .pack-heap,
+  .heaps .heap img,
+  .hand li::after {
+    scale: 1;
+  }
+  .wave {
+    display: none;
+  }
+}

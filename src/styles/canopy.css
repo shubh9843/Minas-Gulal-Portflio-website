@@ -1,0 +1,197 @@
+/* ---------- the cloth canopy ---------- */
+.canopy {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header);
+}
+.canopy-cloth {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  /* the end panels sway past the edge of the screen */
+  overflow: clip visible;
+}
+.cloth {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: calc(var(--header) + var(--drop) + 18px);
+  /* 18px stays rolled up out of sight, so a panel can drop without a gap */
+  margin: -18px -1px 0;
+  padding-top: 18px;
+  background:
+    linear-gradient(90deg, rgb(31 20 96 / 0.3), transparent 20%, rgb(255 255 255 / 0.2) 48%, transparent 76%, rgb(31 20 96 / 0.3)),
+    url('/powder/grain.webp'),
+    var(--c);
+  border-bottom: 5px solid #f3b61f;
+  border-radius: 0 0 50% 50% / 0 0 var(--drop) var(--drop);
+  box-shadow: 0 6px 10px rgb(31 20 96 / 0.28);
+  color: var(--c-on);
+  font: 700 clamp(1.15rem, 1.7vw, 1.5rem)/1 var(--display);
+  text-decoration: none;
+  transform-origin: 50% 0;
+  transition: translate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+  animation: unfurl 0.7s cubic-bezier(0.3, 1.45, 0.5, 1) calc(var(--n) * 80ms) backwards,
+    billow 3.4s ease-in-out calc(var(--n) * -0.5s) infinite alternate;
+}
+/* block-printed stitching that follows the scallop */
+.cloth::before {
+  content: '';
+  position: absolute;
+  inset: 0 5px 5px;
+  border-bottom: 3px dotted rgb(255 255 255 / 0.9);
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* a tassel at every join */
+.cloth + .cloth::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - var(--drop) + 1px);
+  left: -8px;
+  z-index: 1;
+  width: 16px;
+  height: 34px;
+  background:
+    radial-gradient(circle at 6px 5px, #fff6 0 2px, transparent 3px) 0 0 / 16px 16px no-repeat,
+    radial-gradient(circle at 8px 8px, #f3b61f 0 7px, transparent 7.6px) 0 0 / 16px 16px no-repeat,
+    repeating-linear-gradient(90deg, #e6007e 0 2px, #ff7a00 2px 4px) 50% 100% / 10px 20px no-repeat;
+}
+.cloth-link,
+.cloth-menu {
+  flex: 1.5;
+}
+.cloth-link span,
+.cloth-menu span {
+  position: relative;
+  z-index: 1;
+}
+.cloth-link:hover,
+.cloth-menu:hover {
+  translate: 0 9px;
+}
+.cloth-link.active,
+.cloth-link[data-active='true'] {
+  z-index: 1;
+  translate: 0 13px;
+}
+.cloth-link.active span,
+.cloth-link[data-active='true'] span {
+  border-bottom: 4px solid currentColor;
+}
+.cloth-link:focus-visible,
+.cloth-menu:focus-visible {
+  z-index: 3;
+  outline: 0;
+  box-shadow: 0 6px 10px rgb(31 20 96 / 0.28);
+}
+.cloth-link:focus-visible span,
+.cloth-menu:focus-visible span {
+  outline: 3px solid currentColor;
+  outline-offset: 6px;
+}
+.cloth-logo {
+  --drop: 58px;
+  z-index: 2;
+  flex: 1.7;
+}
+.cloth-logo img {
+  position: relative;
+  width: auto;
+  height: calc(100% - 14px);
+}
+.cloth-logo:focus-visible {
+  outline: 0;
+}
+.cloth-logo:focus-visible img {
+  outline: 3px solid #fff;
+}
+.cloth-menu {
+  display: none;
+}
+@keyframes unfurl {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes billow {
+  from {
+    transform: skewX(-1.3deg);
+  }
+  to {
+    transform: skewX(1.3deg);
+  }
+}
+
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 4;
+  padding: 0.5rem 1rem;
+  background: var(--indigo-deep);
+  color: #fff;
+  transform: translate(-50%, -200%);
+}
+.skip:focus {
+  transform: translate(-50%, 0);
+}
+
+/* the phone menu: four lengths of cloth, unrolled behind the canopy */
+.menu {
+  display: none;
+}
+@media (max-width: 820px) {
+  :root {
+    --header: 54px;
+    --drop: 24px;
+  }
+  .cloth-link,
+  .cloth-spare {
+    display: none;
+  }
+  .cloth-logo {
+    --drop: 46px;
+    flex: 2;
+  }
+  .cloth-menu {
+    display: flex;
+    flex: 2;
+  }
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: grid;
+    grid-auto-rows: 1fr;
+    padding-top: var(--header);
+    background: var(--indigo);
+    visibility: hidden;
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.45s;
+  }
+  .canopy[data-open='true'] .menu {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--gutter);
+    background: url('/powder/grain.webp'), var(--c);
+    color: var(--c-on);
+    font: 800 3.4rem/1 var(--display);
+    text-decoration: none;
+  }
+  .menu a:first-child {
+    padding-top: 3rem;
+  }
+  .menu a.active span {
+    border-bottom: 6px solid currentColor;
+  }
+}

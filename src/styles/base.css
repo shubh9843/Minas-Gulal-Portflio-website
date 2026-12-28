@@ -1,0 +1,169 @@
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('../fonts/baloo-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+/* Only used for Hindi, so it loads only where Hindi appears. */
+@font-face {
+  font-family: 'Modak';
+  src: url('../fonts/modak-devanagari.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/poppins-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/poppins-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/poppins-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* Shades taken from the packs. -on is readable text on that shade,
+     -lit is a brighter cut for use on violet. */
+  --pink: #e6007e;
+  --pink-on: #fff;
+  --pink-lit: #ff4fae;
+  --red: #d81e2c;
+  --red-on: #fff;
+  --orange: #ff7a00;
+  --orange-on: #1f1460;
+  --orange-lit: #ff8f1f;
+  --yellow: #ffd000;
+  --yellow-on: #1f1460;
+  --yellow-lit: #ffd829;
+  --green: #0b7f34;
+  --green-on: #fff;
+  --green-lit: #3ed06b;
+  --blue: #1db4d0;
+  --blue-on: #1f1460;
+  --blue-lit: #3fd3ee;
+  --violet: #6a1b9a;
+  --violet-on: #fff;
+
+  --indigo: #2c1f7d; /* the Minas wordmark */
+  --indigo-deep: #1f1460;
+
+  --dip: var(--pink);
+  --dip-on: #fff;
+
+  --display: 'Baloo 2', 'Modak', 'Trebuchet MS', sans-serif;
+  --hindi: 'Modak', 'Nirmala UI', sans-serif;
+  --body: 'Poppins', 'Segoe UI', sans-serif;
+  --gutter: clamp(1.15rem, 4vw, 3.5rem);
+  --header: 62px; /* where the scallops begin */
+  --drop: 34px; /* how far they hang below that */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--pink) #fff;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--indigo-deep);
+  font: 400 1.05rem/1.6 var(--body);
+  overflow-x: clip;
+}
+body.locked {
+  overflow: hidden;
+}
+
+h1, h2, h3, p, ul, dl, dd {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+main:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--indigo-deep);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+::selection {
+  background: var(--yellow);
+  color: var(--indigo-deep);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wrap {
+  width: 100%;
+  max-width: 1360px;
+  scroll-margin-top: var(--header);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+.page-top {
+  padding-block: calc(clamp(2.4rem, 5vw, 4.5rem) + var(--drop)) clamp(3rem, 6vw, 5rem);
+}
+
+.display {
+  font: 800 clamp(2.3rem, 4.9vw, 4.4rem)/0.98 var(--display);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.display-xl {
+  font-size: clamp(3rem, 7.4vw, 6.8rem);
+  line-height: 0.9;
+}
+.lede {
+  max-width: 36em;
+  margin-top: 1rem;
+  font-size: clamp(1.08rem, 1.35vw, 1.28rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.break {
+  overflow-wrap: anywhere;
+}
